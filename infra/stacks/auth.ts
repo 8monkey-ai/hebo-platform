@@ -39,7 +39,7 @@ const heboAuth = new sst.aws.Service("HeboAuth", {
     taskDefinition: disableInitProcess,
     listener: (args) => {
       if (args.protocol === "HTTPS") {
-        args.sslPolicy = "ELBSecurityPolicy-TLS13-1-2-2021-06";
+        args.sslPolicy = "ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09";
       }
     },
   },
