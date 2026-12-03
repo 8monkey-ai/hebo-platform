@@ -224,7 +224,18 @@ export function createProvider(slug: ProviderSlug, config: unknown): ProviderV4 
     }
     case "azure": {
       const { apiKey, resourceName } = config as AzureConfig;
-      return withCanonicalIdsForAzure(createAzure({ apiKey, resourceName }));
+      // Azure serves /audio/transcriptions only on deployment URLs, and /responses only on v1.
+      const deploymentUrls = createAzure({
+        apiKey,
+        resourceName,
+        useDeploymentBasedUrls: true,
+        apiVersion: "2025-04-01-preview",
+      });
+      return withCanonicalIdsForAzure(
+        Object.assign(createAzure({ apiKey, resourceName }), {
+          transcriptionModel: (id: string) => deploymentUrls.transcriptionModel(id),
+        }),
+      );
     }
     case "deepseek": {
       const { apiKey } = config as ApiKeyConfig;

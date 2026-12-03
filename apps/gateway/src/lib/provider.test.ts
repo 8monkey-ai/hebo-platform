@@ -1,4 +1,4 @@
-import { describe, expect, it } from "bun:test";
+import { afterEach, describe, expect, it, mock, spyOn } from "bun:test";
 
 // oxlint-disable-next-line no-unassigned-import -- loads the model specs that define the Bedrock Mantle route
 import "@hebo-ai/gateway/models/openai";
@@ -180,6 +180,10 @@ describe("createProvider", () => {
   });
 
   describe("azure", () => {
+    afterEach(() => {
+      mock.restore();
+    });
+
     it("returns a provider when apiKey is missing", () => {
       const provider = createProvider("azure", {
         authMode: "resource-api-key",
@@ -214,6 +218,28 @@ describe("createProvider", () => {
         resourceName: "my-resource",
       });
       expect(provider.languageModel("openai/gpt-5.6-luna").modelId).toBe("gpt-5.6-luna");
+    });
+
+    it("sends transcriptions to the deployment URL and responses to the v1 URL", async () => {
+      const fetchSpy = spyOn(globalThis, "fetch").mockRejectedValue(new Error("stubbed fetch"));
+      const provider = createProvider("azure", {
+        authMode: "resource-api-key",
+        apiKey: "k",
+        resourceName: "test-res",
+      });
+
+      await provider.transcriptionModel!("openai/gpt-transcribe")
+        .doGenerate({ audio: new Uint8Array([0]), mediaType: "audio/wav" })
+        .then(undefined, () => {});
+      await provider
+        .languageModel("openai/gpt-6-luna")
+        .doGenerate({ prompt: [{ role: "user", content: [{ type: "text", text: "hi" }] }] })
+        .then(undefined, () => {});
+
+      expect(fetchSpy.mock.calls.map(([url]) => url)).toEqual([
+        "https://test-res.openai.azure.com/openai/deployments/gpt-transcribe/audio/transcriptions?api-version=2025-04-01-preview",
+        "https://test-res.openai.azure.com/openai/v1/responses?api-version=v1",
+      ]);
     });
   });
 
