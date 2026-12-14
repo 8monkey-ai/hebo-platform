@@ -64,18 +64,18 @@ export const createOtelLogger = (serviceName: string, minimumSeverity: SeverityN
       },
     ]),
     processors: [
-      ...(IS_PRODUCTION ? [] : [new SimpleLogRecordProcessor(new ConsoleLogRecordExporter())]),
-      new BatchLogRecordProcessor(
-        new OTLPLogExporter({
+      ...(IS_PRODUCTION
+        ? []
+        : [new SimpleLogRecordProcessor({ exporter: new ConsoleLogRecordExporter() })]),
+      new BatchLogRecordProcessor({
+        exporter: new OTLPLogExporter({
           url: `${GREPTIME_OTLP_ENDPOINT}/v1/logs`,
           compression: CompressionAlgorithm.GZIP,
         }),
-        {
-          maxQueueSize: 8192,
-          maxExportBatchSize: 1024,
-          scheduledDelayMillis: 2000,
-        },
-      ),
+        maxQueueSize: 8192,
+        maxExportBatchSize: 1024,
+        scheduledDelayMillis: 2000,
+      }),
     ],
   });
 
