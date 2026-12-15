@@ -108,12 +108,14 @@ export const getOtelConfig = (
       request: [...ALLOWED_REQUEST_HEADERS, ...(additionalRequestHeaders ?? [])],
       response: [...ALLOWED_RESPONSE_HEADERS, ...(additionalResponseHeaders ?? [])],
     },
-    metricReader: new PeriodicExportingMetricReader({
-      exporter: new OTLPMetricExporter({
-        url: `${GREPTIME_OTLP_ENDPOINT}/v1/metrics`,
-        compression: CompressionAlgorithm.GZIP,
+    metricReaders: [
+      new PeriodicExportingMetricReader({
+        exporter: new OTLPMetricExporter({
+          url: `${GREPTIME_OTLP_ENDPOINT}/v1/metrics`,
+          compression: CompressionAlgorithm.GZIP,
+        }),
       }),
-    }),
+    ],
     checkIfShouldTrace: (request) => {
       if (request.method !== "GET") return true;
       return !isRootPathUrl(request.url);
