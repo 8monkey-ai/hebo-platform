@@ -40,7 +40,8 @@
   "overrides": {
     "@opentelemetry/api": "1.9.1",
     "@opentelemetry/sdk-node": "0.223.2",
-    "effect": "3.22.6"
+    "effect": "3.22.6",
+    "katex": "0.19.1"
   },
   "engines": {
     "bun": "^1.4.4"
