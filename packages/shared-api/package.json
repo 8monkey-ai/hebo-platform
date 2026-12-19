@@ -13,10 +13,10 @@
     "clean": "git clean -fdx -e '.env*' .",
     "db:migrate": "docker exec greptimedb curl -sS -X POST 'http://localhost:4000/v1/sql?db=information_schema' -d 'sql=CREATE DATABASE IF NOT EXISTS public'",
     "db:reset": "docker exec greptimedb curl -sS -X POST 'http://localhost:4000/v1/sql?db=information_schema' -d 'sql=DROP DATABASE IF EXISTS public'",
-    "format": "oxfmt .",
-    "lint": "oxlint",
+    "format": "bun fmt",
+    "lint": "bun lint",
     "test": "bun test",
-    "typecheck": "oxlint --type-aware --type-check"
+    "typecheck": "bun lint --type-aware --type-check"
   },
   "dependencies": {
     "@8monkey/opentelemetry-instrumentation-bun-sql": "catalog:",

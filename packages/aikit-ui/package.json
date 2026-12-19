@@ -9,9 +9,9 @@
   },
   "scripts": {
     "clean": "git clean -fdx -e '.env*' .",
-    "format": "oxfmt .",
-    "lint": "oxlint",
-    "typecheck": "oxlint --type-aware --type-check"
+    "format": "bun fmt",
+    "lint": "bun lint",
+    "typecheck": "bun lint --type-aware --type-check"
   },
   "devDependencies": {
     "@hebo/typescript-config": "workspace:*",
