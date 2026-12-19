@@ -10,10 +10,10 @@
 #  Used for both self-hosted (standalone) and ECS (single-role) deployments.
 # ---------------------------------------------------------------------------
 
-ARG BUN_VERSION=1.4.4
+ARG BUN_VERSION=1.5.0
 
 ########################  builder  ########################
-# Builds natively: the output does not depend on the platform, and Bun 1.4 can hang under QEMU.
+# Builds natively: the output does not depend on the platform, and Bun 1.4+ can hang under QEMU.
 # FUTURE: Remove --platform=$BUILDPLATFORM once https://github.com/oven-sh/bun/issues/46555 is fixed.
 FROM --platform=$BUILDPLATFORM oven/bun:${BUN_VERSION} AS builder
 

@@ -30,13 +30,13 @@
 ├── lefthook.yml                    # Git hooks configuration
 ├── sst.config.ts                   # SST configuration
 ├── tsconfig.base.json              # Base TypeScript configuration
-├── .oxlintrc.json                  # Oxlint configuration
-└── .oxfmtrc.json                   # Oxfmt configuration
+├── .oxlintrc.json                  # Lint configuration (bun lint)
+└── .oxfmtrc.json                   # Format configuration (bun fmt)
 ```
 
 ## Prerequisites
 
-- Bun >= 1.4.4
+- Bun >= 1.5.0
 - Docker >= 28
 - AWS CLI (only required for deployment)
 

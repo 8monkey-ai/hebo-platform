@@ -15,10 +15,8 @@
     "dev": "bun run --workspaces --if-present --parallel dev",
     "dev:infra:up": "docker compose -f infra/dev/docker-compose.yaml up -d",
     "dev:infra:down": "docker compose -f infra/dev/docker-compose.yaml down",
-    "format": "oxfmt .",
-    "format:staged": "oxfmt --no-error-on-unmatched-pattern",
-    "lint": "oxlint",
-    "lint:staged": "oxlint --fix --no-error-on-unmatched-pattern",
+    "format": "bun fmt",
+    "lint": "bun lint",
     "lint:deps": "check-dependency-version-consistency .",
     "prepare": "test -n \"$CI\" || lefthook install",
     "secret": "bun run scripts/secrets.ts",
@@ -30,9 +28,6 @@
     "@types/bun": "catalog:",
     "check-dependency-version-consistency": "^6.0.0",
     "lefthook": "^2.2.2",
-    "oxfmt": "^0.74.0",
-    "oxlint": "^1.89.0",
-    "oxlint-tsgolint": "^7.0.2005",
     "sst": "catalog:",
     "tailwindcss": "catalog:",
     "typescript": "catalog:"
@@ -44,9 +39,9 @@
     "katex": "0.19.1"
   },
   "engines": {
-    "bun": "^1.4.4"
+    "bun": "^1.5.0"
   },
-  "packageManager": "bun@1.4.4",
+  "packageManager": "bun@1.5.0",
   "catalog": {
     "ai": "^7.0.176",
     "@8monkey/opentelemetry-instrumentation-bun-sql": "^0.2.0",
@@ -74,7 +69,7 @@
     "@opentelemetry/sdk-trace-base": "^2.12.1",
     "@prisma/adapter-pg": "^7.10.1",
     "@prisma/client": "^7.10.1",
-    "@types/bun": "^1.4.4",
+    "@types/bun": "^1.5.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "@better-auth/prisma-adapter": "^1.7.30",

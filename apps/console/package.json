@@ -11,11 +11,11 @@
     "clean": "git clean -fdx -e '.env*' .",
     "predev": "react-router typegen",
     "dev": "react-router dev",
-    "format": "oxfmt .",
-    "lint": "oxlint",
+    "format": "bun fmt",
+    "lint": "bun lint",
     "start": "bun serve.ts",
     "test": "bun test",
-    "typecheck": "bun run predev && oxlint --type-aware --type-check"
+    "typecheck": "bun run predev && bun lint --type-aware --type-check"
   },
   "dependencies": {
     "@better-auth/api-key": "catalog:",
