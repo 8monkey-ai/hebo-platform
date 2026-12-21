@@ -26,11 +26,11 @@ pre-commit:
   commands:
     format:
       glob: "**/*.{js,jsx,ts,tsx,json,jsonc,md,mdx,css,html,yaml,yml,toml}"
-      run: bun run format:staged -- {staged_files} && git add {staged_files}
+      run: bun run format --staged
 
     lint:
       glob: "**/*.{ts,tsx,js,jsx,mjs,cjs}"
-      run: bun run lint:staged -- {staged_files} && git add {staged_files}
+      run: bun run lint --staged --fix
 
     typecheck:
       glob: "**/*.{ts,tsx}"
