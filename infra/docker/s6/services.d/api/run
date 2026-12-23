@@ -1,5 +1,5 @@
 #!/command/with-contenv sh
 case "${HEBO_MODE:-standalone}" in
-  standalone|api) exec bun /app/api/index.js ;;
+  standalone|api) exec bun --experimental-http2-fetch /app/api/index.js ;;
 esac
 exec s6-svc -Od .

@@ -23,6 +23,8 @@ bun run format       # bun fmt (reads .oxfmtrc.json)
 
 Linting, formatting and type checking use Bun's built-in `bun lint`, `bun fmt` and `bun lint --type-aware --type-check` — don't add `oxlint`, `oxfmt` or `oxlint-tsgolint` back. Since Bun 1.5, `bun build` defaults to a production build regardless of `NODE_ENV`, so app build scripts pass `--development` explicitly for non-production builds.
 
+HTTP/2 is on for serving (`http2: true` in `packages/shared-api/lib/serve.ts` and `apps/console/serve.ts`) and fetching (`bun --experimental-http2-fetch` in each service's `dev`/`start` scripts and s6 `run` files). Keep that flag on any new service entrypoint.
+
 ## Coding Style & Naming Conventions
 
 TypeScript + React drive the codebase. Trust `bun fmt` and `bun lint` (Bun's built-in formatter and linter, configured via `.oxfmtrc.json` / `.oxlintrc.json`) for formatting. Use PascalCase for components, camelCase for functions and variables, and kebab-case file names (e.g., `billing-summary.tsx`). Follow the Shadcn design system inside `packages/*-ui`, and keep Tailwind utility-first unless a pattern graduates into shared UI.
