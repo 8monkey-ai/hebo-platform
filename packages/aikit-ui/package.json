@@ -31,6 +31,7 @@
     "class-variance-authority": "catalog:",
     "clsx": "catalog:",
     "cmdk": "^1.1.1",
+    "katex": "^0.19.1",
     "lucide-react": "catalog:",
     "react": "catalog:",
     "react-dom": "catalog:",

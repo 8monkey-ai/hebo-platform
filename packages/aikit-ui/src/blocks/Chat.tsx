@@ -22,6 +22,10 @@ import {
 import { useEffect, useMemo, useRef, useState, type ComponentProps } from "react";
 import { Streamdown } from "streamdown";
 
+// KaTeX renders both visual HTML and MathML; its stylesheet hides the MathML copy.
+// oxlint-disable-next-line no-unassigned-import
+import "katex/dist/katex.min.css";
+
 import { Alert, AlertDescription, AlertTitle } from "../_shadcn/ui/alert";
 import {
   Attachment,
