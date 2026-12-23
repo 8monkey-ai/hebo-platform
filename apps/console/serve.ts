@@ -19,6 +19,7 @@ if (import.meta.main) {
 
   Bun.serve({
     port,
+    http2: true,
     async fetch(req) {
       const path = new URL(req.url).pathname;
 

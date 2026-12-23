@@ -7,13 +7,13 @@
   "scripts": {
     "build": "bun build src/index.ts --minify-whitespace --minify-syntax --keep-names --target=bun --outdir dist $([ \"$NODE_ENV\" = production ] && echo '--production' || echo '--development')",
     "clean": "git clean -fdx -e '.env*' .",
-    "dev": "bun --hot src/index.ts",
+    "dev": "bun --hot --experimental-http2-fetch src/index.ts",
     "format": "bun fmt",
     "lint": "bun lint",
     "test": "bun test",
     "typecheck": "bun lint --type-aware --type-check",
     "prestart": "bun run build",
-    "start": "bun dist/index.js"
+    "start": "bun --experimental-http2-fetch dist/index.js"
   },
   "dependencies": {
     "@ai-sdk/alibaba": "^2.0.92",
